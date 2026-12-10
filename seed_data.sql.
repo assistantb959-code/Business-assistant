@@ -1,0 +1,19 @@
+-- Insert the 5 Pilot Businesses
+INSERT INTO businesses (name, slug, owner_name, owner_phone, plan, plan_price_rwf, status, location, category)
+VALUES 
+('Zuri Trading', 'zuri', 'Aline Mukamana', '0788123456', 'pro', 25000, 'active', 'Kigali', 'Boutique'),
+('Bella Supermarket', 'bella', 'Bella Uwase', '0788234567', 'pro', 25000, 'active', 'Kigali', 'Supermarket'),
+('Kimironko Hardware', 'kimironko', 'Eric Habimana', '0788345678', 'pro', 25000, 'active', 'Kimironko', 'Hardware'),
+('Lumina Café', 'lumina', 'Claudine Kayitesi', '0788456789', 'pro', 25000, 'active', 'Kigali', 'Café'),
+('Nexa Studio', 'nexa', 'Patrick Nkurunziza', '0788567890', 'starter', 25000, 'active', 'Kigali', 'Services');
+
+-- Insert Products for Zuri Trading (So the AI has something to recommend!)
+-- We use a subquery to find Zuri's ID automatically
+INSERT INTO products (business_id, name, price_rwf, image_url, stock)
+SELECT id, 'Red Dress', 20000, 'https://example.com/red-dress.jpg', 5 FROM businesses WHERE slug = 'zuri';
+
+INSERT INTO products (business_id, name, price_rwf, image_url, stock)
+SELECT id, 'Black Shoes', 25000, 'https://example.com/black-shoes.jpg', 3 FROM businesses WHERE slug = 'zuri';
+
+INSERT INTO products (business_id, name, price_rwf, image_url, stock)
+SELECT id, 'Blue Jeans', 15000, 'https://example.com/blue-jeans.jpg', 10 FROM businesses WHERE slug = 'zuri';
