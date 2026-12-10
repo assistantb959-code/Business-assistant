@@ -8,8 +8,6 @@
         body { font-family: sans-serif; margin: 0; padding: 0; background: #f3f4f6; }
         header { background: #111827; color: white; padding: 20px; text-align: center; }
         .hero { text-align: center; padding: 50px 20px; background: white; }
-        .products { display: flex; gap: 20px; justify-content: center; padding: 40px; flex-wrap: wrap; }
-        .item { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 200px; text-align: center; }
     </style>
 </head>
 <body>
@@ -23,19 +21,73 @@
         <p>Find the best clothes in Kigali!</p>
     </div>
 
-    <div class="products">
-        <div class="item">
-            <h3>Red Dress</h3>
-            <p>20,000 RWF</p>
-        </div>
-        <div class="item">
-            <h3>Black Shoes</h3>
-            <p>25,000 RWF</p>
-        </div>
-    </div>
+    <!-- 🚀 THE WIDGET CODE IS NOW BUILT DIRECTLY IN -->
+    <script>
+    (function(){
+      // Create CSS
+      const style = document.createElement('style');
+      style.innerHTML = `
+        .tbag-bubble-btn { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background: #7c3aed; color: white; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 30px; display: flex; align-items: center; justify-content: center; z-index: 999999; }
+        .tbag-chat-window { position: fixed; bottom: 90px; right: 20px; width: 320px; max-width: 90vw; height: 450px; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; z-index: 999999; font-family: sans-serif; }
+        .tbag-chat-window.open { display: flex; }
+        .tbag-header { background: #7c3aed; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; }
+        .tbag-close { cursor: pointer; font-size: 20px; }
+        .tbag-messages { flex: 1; padding: 15px; overflow-y: auto; background: #f9fafb; }
+        .tbag-msg-ai { background: #ede9fe; padding: 10px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; }
+        .tbag-product-card { display: flex; align-items: center; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+        .tbag-product-card img { width: 50px; height: 50px; border-radius: 6px; object-fit: cover; margin-right: 10px; }
+        .tbag-product-info { flex: 1; }
+        .tbag-product-name { font-weight: bold; font-size: 13px; }
+        .tbag-product-price { color: #7c3aed; font-size: 12px; }
+        .tbag-view-btn { background: #7c3aed; color: white; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 12px; }
+      `;
+      document.head.appendChild(style);
 
-    <!-- 🚀 THIS IS THE WIDGET CODE THAT THE CLIENT PASTES -->
-    <script src="widget.js?business=zuri"></script>
+      // Create HTML
+      const btn = document.createElement('button');
+      btn.className = 'tbag-bubble-btn';
+      btn.innerHTML = '💬';
+      
+      const chatWindow = document.createElement('div');
+      chatWindow.className = 'tbag-chat-window';
+      chatWindow.innerHTML = `
+        <div class="tbag-header"><span>Zuri Assistant</span><span class="tbag-close">×</span></div>
+        <div class="tbag-messages" id="tbag-msg-container"></div>
+      `;
+      document.body.appendChild(btn);
+      document.body.appendChild(chatWindow);
 
+      // Logic
+      btn.onclick = () => chatWindow.classList.add('open');
+      chatWindow.querySelector('.tbag-close').onclick = () => chatWindow.classList.remove('open');
+
+      btn.addEventListener('click', () => {
+        const container = document.getElementById('tbag-msg-container');
+        if(container.innerHTML !== '') return; // Only load once
+
+        // Message
+        container.innerHTML = `<div class="tbag-msg-ai">Hi! Can I help you to find products?</div>`;
+
+        // Cards
+        const products = [
+          { name: "Red Dress", price: "20,000 RWF", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=100&h=100&fit=crop" },
+          { name: "Black Shoes", price: "25,000 RWF", img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=100&h=100&fit=crop" }
+        ];
+
+        products.forEach(prod => {
+          container.innerHTML += `
+            <div class="tbag-product-card">
+              <img src="${prod.img}">
+              <div class="tbag-product-info">
+                <div class="tbag-product-name">${prod.name}</div>
+                <div class="tbag-product-price">${prod.price}</div>
+              </div>
+              <a href="#" class="tbag-view-btn">View</a>
+            </div>
+          `;
+        });
+      });
+    })();
+    </script>
 </body>
 </html>
